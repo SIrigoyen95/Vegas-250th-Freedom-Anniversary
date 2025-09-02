@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vegas 250th Anniversary of Freedom – Countdown</title>
+  <meta name="description" content="Live countdown to August 27, 2026 for the Vegas 250th Anniversary of Freedom.">
+  <meta property="og:title" content="Vegas 250th Anniversary of Freedom – Countdown">
+  <meta property="og:description" content="Live countdown to August 27, 2026 (Las Vegas).">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg:#0b0d12;
+      --fg:#e9eef6;
+      --muted:#9aa7b2;
+      --accent:#3da9fc;
+      --accent2:#ef4565;
+      --card:#141926;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 70% 10%, #111a2a, #0b0d12);
+      color: var(--fg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px 16px;
+    }
+    .card{
+      width:min(980px, 100%);
+      background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:20px;
+      padding:28px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);
+    }
+    h1{
+      margin:0 0 8px;
+      font-size: clamp(28px, 4.5vw, 44px);
+      letter-spacing: 0.3px;
+      line-height:1.15;
+      text-align:center;
+    }
+    .subtitle{
+      margin:0 0 28px;
+      text-align:center;
+      color:var(--muted);
+      font-size: clamp(14px, 2.2vw, 18px);
+    }
+    .countdown{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap:16px;
+      margin: 10px 0 22px;
+    }
+    .unit{
+      background: var(--card);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:14px;
+      padding:18px;
+      text-align:center;
+    }
+    .value{
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: clamp(36px, 8.4vw, 72px);
+      line-height:1;
+      letter-spacing: 1px;
+    }
+    .label{
+      margin-top:8px;
+      color:var(--muted);
+      font-size: clamp(12px, 2.5vw, 14px);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .progress-wrap{
+      margin: 10px auto 22px;
+      width: min(760px, 100%);
+    }
+    .progress{
+      height: 10px;
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 0.8s ease;
+    }
+    .dates{
+      display:flex;
+      justify-content:space-between;
+      color:var(--muted);
+      font-size: 12px;
+      margin-top:8px;
+    }
+    .cta{
+      margin-top: 16px;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:10px;
+    }
+    .btn{
+      appearance:none;
+      border:none;
+      padding:12px 18px;
+      border-radius:12px;
+      font-weight:600;
+      cursor:pointer;
+      background:var(--accent);
+      color:#041318;
+      text-decoration:none;
+    }
+    .btn.alt{ background: transparent; color: var(--fg); border:1px solid rgba(255,255,255,0.2); }
+    .note{
+      margin-top:14px;
+      color:var(--muted);
+      text-align:center;
+      font-size:12px;
+    }
+    footer{
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Vegas 250th Anniversary of Freedom</h1>
+    <p class="subtitle">Live countdown to <strong>August 27, 2026</strong> (Las Vegas).</p>
+
+    <section class="countdown" aria-live="polite" aria-label="Countdown to August 27, 2026 in Las Vegas">
+      <div class="unit">
+        <div id="days" class="value">–</div>
+        <div class="label">Days</div>
+      </div>
+      <div class="unit">
+        <div id="hours" class="value">–</div>
+        <div class="label">Hours</div>
+      </div>
+      <div class="unit">
+        <div id="mins" class="value">–</div>
+        <div class="label">Minutes</div>
+      </div>
+      <div class="unit">
+        <div id="secs" class="value">–</div>
+        <div class="label">Seconds</div>
+      </div>
+    </section>
+
+    <div class="progress-wrap">
+      <div class="progress"><div id="bar" class="bar"></div></div>
+      <div class="dates">
+        <span id="startDate"></span>
+        <span id="targetDate"></span>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a class="btn" id="shareBtn" href="#" title="Share this countdown">Share</a>
+      <a class="btn alt" id="addCalendar" href="#" title="Add to calendar (.ics)">Add to Calendar</a>
+    </div>
+
+    <p class="note">Tip: Bookmark this page. The clock updates automatically in your browser.</p>
+    <footer>Made for friends & family ✨</footer>
+  </main>
+
+  <script>
+    // Target: 2026-08-27 00:00:00 in Las Vegas (America/Los_Angeles).
+    // PDT on that date is UTC-7 → 2026-08-27T07:00:00Z in UTC.
+    const targetUTC = '2026-08-27T07:00:00Z';
+    const target = new Date(targetUTC).getTime();
+
+    // We treat "start" as the time this file was first loaded today (or the fixed date below).
+    // You can lock the start to a fixed point for the progress bar:
+    const startFixed = new Date('2025-09-02T00:00:00Z').getTime(); // adjust if desired
+
+    const startEl = document.getElementById('startDate');
+    const targetEl = document.getElementById('targetDate');
+    const barEl = document.getElementById('bar');
+
+    function fmtDateUTC(date) {
+      return new Date(date).toUTCString().replace(':00 GMT',' GMT');
+    }
+
+    startEl.textContent = 'Start: ' + fmtDateUTC(startFixed);
+    targetEl.textContent = 'Target: ' + fmtDateUTC(target);
+
+    function update() {
+      const now = Date.now();
+      let delta = Math.max(0, target - now);
+
+      const sec = 1000;
+      const min = 60 * sec;
+      const hr  = 60 * min;
+      const day = 24 * hr;
+
+      const days = Math.floor(delta / day);
+      delta -= days * day;
+      const hours = Math.floor(delta / hr);
+      delta -= hours * hr;
+      const mins = Math.floor(delta / min);
+      delta -= mins * min;
+      const secs = Math.floor(delta / sec);
+
+      document.getElementById('days').textContent = String(days);
+      document.getElementById('hours').textContent = String(hours).padStart(2,'0');
+      document.getElementById('mins').textContent  = String(mins).padStart(2,'0');
+      document.getElementById('secs').textContent  = String(secs).padStart(2,'0');
+
+      // progress between startFixed and target
+      const total = target - startFixed;
+      const elapsed = Math.min(Math.max(0, now - startFixed), total);
+      const pct = total > 0 ? (elapsed / total) * 100 : 0;
+      barEl.style.width = pct.toFixed(2) + '%';
+    }
+
+    update();
+    setInterval(update, 1000);
+
+    // Share button: Web Share API fallback to clipboard
+    const shareBtn = document.getElementById('shareBtn');
+    shareBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const shareData = {
+        title: 'Vegas 250th Anniversary of Freedom',
+        text: 'Countdown to August 27, 2026 (Las Vegas).',
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch(e) {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          shareBtn.textContent = 'Link copied!';
+          setTimeout(()=>shareBtn.textContent='Share', 1500);
+        } catch(e) {
+          window.prompt('Copy this link:', window.location.href);
+        }
+      }
+    });
+
+    // Simple .ics generator for adding to calendar
+    document.getElementById('addCalendar').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const dtStart = '20260827T000000'; // local Vegas midnight (label only)
+      const dtEnd   = '20260827T235900';
+      const ics =
+`BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Vegas250//Countdown//EN
+BEGIN:VEVENT
+UID:${Date.now()}@vegas250
+DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z
+SUMMARY:Vegas 250th Anniversary of Freedom
+DESCRIPTION:Countdown to Vegas 250th Anniversary of Freedom
+DTSTART;VALUE=DATE:20260827
+DTEND;VALUE=DATE:20260828
+END:VEVENT
+END:VCALENDAR`;
+      const blob = new Blob([ics], {type:'text/calendar'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'vegas-250-countdown.ics';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(()=>{
+        URL.revokeObjectURL(url);
+        a.remove();
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
